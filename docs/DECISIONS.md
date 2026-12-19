@@ -74,3 +74,22 @@ Phase 1はServer / Client、Tools、Resources、Structured Output、stdio、Stre
 
 - 初回実装にはDocumentationの手間が増える。
 - SDK更新時のRegressionと理解の抜けを検出しやすくなる。
+
+## D-005: mainへの通常変更はPull Request経由にする
+
+- Status: accepted
+- Date: 2026-12-20
+
+### Context
+
+学習用Exampleでも、実装意図、Protocol上の観測結果、Test Evidenceを人間が確認してから正本へ反映する必要がある。Agentが直接`main`へ変更を積み重ねると、理解確認と変更Reviewの境界が不明瞭になる。
+
+### Decision
+
+Repositoryの初回Bootstrapを除き、通常の変更は`main`から作業Branchを作ってPull Requestにする。Agentは変更、検証、Pull Request作成までを行い、人間が内容をReviewしてMergeする。Agentは明示的な依頼なしにPull RequestをMergeしない。
+
+### Consequences
+
+- 人間が変更内容と学習証拠を確認してから`main`へ反映できる。
+- 小さな変更でもBranchとPull Requestを作る手間が増える。
+- 緊急修正や例外的な直接変更が必要な場合は、その理由を明示する。

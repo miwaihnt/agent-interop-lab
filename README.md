@@ -37,6 +37,17 @@ Phase 1ではMCP Python SDKの基本動作に限定します。
 
 認証認可、OpenTelemetry、A2A、`threads_content_agent`への組み込み、OSSへのPRは後続Phaseで扱います。
 
+## Development workflow
+
+初回のRepository bootstrapを除き、`main`への変更はPull Request経由を基本とします。
+
+1. 最新の`main`から作業Branchを作成する。
+2. Scopeを絞って変更し、関連するTest、Lint、差分を確認する。
+3. Pull Requestへ変更内容、検証結果、残る制約を記載する。
+4. 人間が内容をReviewし、問題がなければ`main`へMergeする。
+
+AgentはBranchの変更とPull Request作成までを行い、明示的な依頼なしにMergeしません。
+
 ## Repository map
 
 ```text

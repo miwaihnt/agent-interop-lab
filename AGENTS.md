@@ -20,6 +20,7 @@
 ## Project-specific rules
 
 - このProjectはMCP/A2AなどAgent Interoperability技術の最小実験、障害再現、適合性確認を扱う。業務アプリケーションを実装する場所にはしない。
+- 通常の変更は`main`から作業Branchを作り、Testと差分を確認してPull Requestにする。人間が内容をReviewしてMergeし、Agentは明示的な依頼なしにPRをMergeしない。
 - 仕様やSDKの挙動は変化するため、実装前に公式仕様、公式SDK、Release notesを確認し、参照先と確認日を記録する。
 - 読了やSampleのCopyを理解済みにしない。Explain / Trace / Reproduce / Applyの証拠を残す。
 - 各Exampleは一つの学習目的に絞り、単独で起動・Testできる状態を保つ。
