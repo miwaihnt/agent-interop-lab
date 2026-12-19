@@ -1,7 +1,7 @@
 # Status
 
 - Phase: Phase 1 — MCP fundamentals
-- Updated: 2026-12-19
+- Updated: 2026-12-20
 
 ## Latest result
 
@@ -24,6 +24,8 @@
 - 固定ResourceとResource Templateを実装し、Discovery APIの違いとTemplate Resourceの読み取りを確認した。
 - ToolをModelが選ぶ操作、ResourceをHost Applicationが選ぶContextとして整理し、復習Conceptへ登録した。
 - `mcp-tools-resources-boundary`をNotionの復習予定表へ同期した。初回復習日は2026-12-20。
+- GitHub Repositoryへ初回Bootstrap commitを同期した。
+- 通常の変更は作業BranchとPull Requestを使い、人間がReviewしてMergeする運用にした。
 
 ## Current focus
 
