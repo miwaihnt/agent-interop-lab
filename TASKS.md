@@ -19,8 +19,8 @@
 ### Capabilities
 
 - [x] Toolを登録して正常系を確認する
-- [ ] Pydantic Schemaを使ったStructured Outputを確認する
-- [ ] Structured OutputのValidation失敗を確認する
+- [x] Pydantic Schemaを使ったStructured Outputを確認する
+- [x] Structured OutputのValidation失敗を確認する
 - [x] Resourceを登録して一覧と読み取りを確認する
 
 ### Transports
