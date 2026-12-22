@@ -1,7 +1,7 @@
 # Status
 
 - Phase: Phase 1 — MCP fundamentals
-- Updated: 2026-12-21
+- Updated: 2026-12-22
 
 ## Latest result
 
@@ -28,16 +28,21 @@
 - 通常の変更は作業BranchとPull Requestを使い、人間がReviewしてMergeする運用にした。
 - Pydantic modelを使ったStructured Outputを実装し、型注釈からの`output_schema`生成、正常な`structured_content`、不正な戻り値のValidation失敗を確認した。
 - `examples/structured_output/README.md`へ実行方法、2つの出力経路、Validationのタイミング、期待結果を記録した。
+- Structured Outputについて、`output_schema`、正常な`structured_content`、Validation失敗時のTool Error Resultをin-memory pytestで確認した。
+- async TestをAnyIOの`asyncio` Backendで実行するためのmarkerとfixtureの役割を確認した。
+- `examples/structured_output/README.md`を自動Testの配置、実行方法、3つの検証観点に合わせて更新した。
+- Repository全体でpytest `4 passed`、Ruff lintとformat checkの通過を確認した。
 
 ## Current focus
 
-Structured Outputの正常系とValidation失敗を自動Testにする。
+存在しないTool / Resource、不正入力、Timeoutの失敗条件を自動Testにする。
 
 ## Next actions
 
-1. Structured Outputの正常系とValidation失敗のTestを追加する。
-2. 存在しないTool / ResourceとTimeoutのTestを追加する。
-3. stdioとStreamable HTTPのLifecycle Testを追加する。
+1. 不正なTool引数のTestを追加する。
+2. 存在しないTool / ResourceのTestを追加する。
+3. TimeoutとCancellationのTestを追加する。
+4. stdioとStreamable HTTPのLifecycle Testを追加する。
 
 ## Blockers
 
