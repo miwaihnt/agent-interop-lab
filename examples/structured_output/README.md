@@ -164,13 +164,26 @@ return AdditionResult(
 
 ## 対応するTest
 
-このExample専用の自動Testは未追加です。現在は`client.py`を実行し、正常系とValidation失敗を手動で確認します。
+次のTestで、Schema公開、正常な実行結果、Validation失敗をin-memory Clientから確認します。
 
-次のTestを追加予定です。
+```text
+tests/structured_output/
+└── test_structured_output.py
+```
 
-- `add_details`の`output_schema`と`structured_content`
-- `broken_add_details`が`is_error=True`を返すこと
-- Validation失敗時に`structured_content`が`None`になること
+Project rootから実行します。
+
+```bash
+uv run pytest tests/structured_output/test_structured_output.py -v
+```
+
+Testする内容は次のとおりです。
+
+- `add_details`が期待するfieldと型を持つ`output_schema`を公開すること
+- `add_details(10, 20)`が正常な`structured_content`を返すこと
+- `broken_add_details`が`is_error=True`かつ`structured_content=None`を返すこと
+
+TestはAnyIOのpytest pluginを使い、Backendを`asyncio`に固定します。Validation失敗のTestでは`raise_exceptions=True`を指定せず、Server内部の例外ではなくClientへ返されるTool Error Resultを検証します。
 
 ## 参照資料
 
