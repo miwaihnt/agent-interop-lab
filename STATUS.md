@@ -32,15 +32,17 @@
 - async TestをAnyIOの`asyncio` Backendで実行するためのmarkerとfixtureの役割を確認した。
 - `examples/structured_output/README.md`を自動Testの配置、実行方法、3つの検証観点に合わせて更新した。
 - Repository全体でpytest `4 passed`、Ruff lintとformat checkの通過を確認した。
+- `add_details`へ整数に変換できない文字列を渡し、入力Schema検証が`is_error=True`かつ`structured_content=None`のTool Error Resultを返すことをTestした。
+- 不正なTool引数の対象Testはpytest `1 passed`、Ruff lintとformat checkの通過を確認した。
 
 ## Current focus
 
-存在しないTool / Resource、不正入力、Timeoutの失敗条件を自動Testにする。
+存在しないTool / ResourceとTimeoutの失敗条件を自動Testにする。
 
 ## Next actions
 
-1. 不正なTool引数のTestを追加する。
-2. 存在しないTool / ResourceのTestを追加する。
+1. 存在しないToolを呼んだ場合のProtocol ErrorをTestする。
+2. 存在しないResourceを読んだ場合のProtocol ErrorをTestする。
 3. TimeoutとCancellationのTestを追加する。
 4. stdioとStreamable HTTPのLifecycle Testを追加する。
 

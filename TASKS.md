@@ -36,7 +36,7 @@
 - [x] Structured Outputの`output_schema`をTestする
 - [x] Structured Outputの正常な`structured_content`をTestする
 - [x] Structured OutputのValidation失敗をTestする
-- [ ] 不正入力のTestを作る
+- [x] 不正入力のTestを作る
 - [ ] 存在しないTool / ResourceのTestを作る
 - [ ] TimeoutのTestを作る
 - [x] ClientからResponseまでのSequenceを記録する
