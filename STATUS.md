@@ -1,7 +1,7 @@
 # Status
 
 - Phase: Phase 1 — MCP fundamentals
-- Updated: 2026-12-22
+- Updated: 2026-12-24
 
 ## Latest result
 
@@ -34,17 +34,19 @@
 - Repository全体でpytest `4 passed`、Ruff lintとformat checkの通過を確認した。
 - `add_details`へ整数に変換できない文字列を渡し、入力Schema検証が`is_error=True`かつ`structured_content=None`のTool Error Resultを返すことをTestした。
 - 不正なTool引数の対象Testはpytest `1 passed`、Ruff lintとformat checkの通過を確認した。
+- 未登録Toolの呼び出しで、Client APIが `is_error=True` と未登録Tool名を含むエラーメッセージを返すことをin-memory Testで確認した（PR #6）。
+- 未登録Resourceの読み取りで、Client APIが `MCPError` を投げ、例外に `code=-32602` と `data={"uri": "sales/doc"}` が入ることをin-memory Testで確認した。2026-12-24に[MCP Resources仕様](https://modelcontextprotocol.io/specification/2026-07-28/server/resources#error-handling)、[公式SDKのエラー処理](https://py.sdk.modelcontextprotocol.io/servers/handling-errors/)、[SDK v2.3.0 Release](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0)を確認した。
+- 未登録ResourceのTestを含めてpytest `7 passed`、Ruff lint・format checkの通過を確認した。
 
 ## Current focus
 
-存在しないTool / ResourceとTimeoutの失敗条件を自動Testにする。
+TimeoutとCancellationの挙動を自動Testにする。
 
 ## Next actions
 
-1. 存在しないToolを呼んだ場合のProtocol ErrorをTestする。
-2. 存在しないResourceを読んだ場合のProtocol ErrorをTestする。
-3. TimeoutとCancellationのTestを追加する。
-4. stdioとStreamable HTTPのLifecycle Testを追加する。
+1. 公式SDKで `Client` のタイムアウト設定を確認し、応答を待たせる最小Toolをin-memoryで呼ぶ。期限切れ時にClient APIで観測した結果を `tests/failure_cases/` のTestにする。
+2. 呼び出しをキャンセルしたときにClient側とHandler側で何が起こるかを確認し、Testにする。
+3. stdioとStreamable HTTPのLifecycle Testを追加する。
 
 ## Blockers
 
