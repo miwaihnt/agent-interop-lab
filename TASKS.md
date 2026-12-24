@@ -37,7 +37,7 @@
 - [x] Structured Outputの正常な`structured_content`をTestする
 - [x] Structured OutputのValidation失敗をTestする
 - [x] 不正入力のTestを作る
-- [ ] 存在しないTool / ResourceのTestを作る
+- [x] 存在しないTool / ResourceのClient APIでの挙動をTestする
 - [ ] TimeoutのTestを作る
 - [x] ClientからResponseまでのSequenceを記録する
 - [ ] 主要なSDK Code pathを記録する
