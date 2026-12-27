@@ -38,7 +38,7 @@
 - [x] Structured OutputのValidation失敗をTestする
 - [x] 不正入力のTestを作る
 - [x] 存在しないTool / ResourceのClient APIでの挙動をTestする
-- [ ] TimeoutのTestを作る
+- [x] TimeoutのTestを作る。`tests/failure_cases/test_tool_timeout.py`でClient例外、Handlerのキャンセル、SQLiteのコミット前後を確認
 - [x] ClientからResponseまでのSequenceを記録する
 - [ ] 主要なSDK Code pathを記録する
 - [ ] Explain / Trace / Reproduce / ApplyのPhase reviewを行う

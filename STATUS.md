@@ -1,7 +1,7 @@
 # Status
 
 - Phase: Phase 1 — MCP fundamentals
-- Updated: 2026-12-24
+- Updated: 2026-12-27
 
 ## Latest result
 
@@ -37,16 +37,18 @@
 - 未登録Toolの呼び出しで、Client APIが `is_error=True` と未登録Tool名を含むエラーメッセージを返すことをin-memory Testで確認した（PR #6）。
 - 未登録Resourceの読み取りで、Client APIが `MCPError` を投げ、例外に `code=-32602` と `data={"uri": "sales/doc"}` が入ることをin-memory Testで確認した。2026-12-24に[MCP Resources仕様](https://modelcontextprotocol.io/specification/2026-07-28/server/resources#error-handling)、[公式SDKのエラー処理](https://py.sdk.modelcontextprotocol.io/servers/handling-errors/)、[SDK v2.3.0 Release](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0)を確認した。
 - 未登録ResourceのTestを含めてpytest `7 passed`、Ruff lint・format checkの通過を確認した。
+- SDK v2.3.0のin-memory接続では、Tool呼び出しの `read_timeout_seconds` 超過時に、Clientは `MCPError(code=-32001)` を投げ、HandlerはClientを閉じる前にキャンセルされることを確認した。一時SQLite DBではコミット前の更新はロールバックされ、コミット後の更新は残った。
+- 2026-12-27に[MCP Cancellation仕様](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/cancellation)、[公式SDKのClientガイド](https://py.sdk.modelcontextprotocol.io/client/)、[SDK v2.3.0 Release](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0)を確認した。Clientガイドと固定版でTimeout例外の型が異なるため、Testは固定版の観測結果に合わせた。
 
 ## Current focus
 
-TimeoutとCancellationの挙動を自動Testにする。
+stdioとStreamable HTTPのLifecycle Testを追加する。
 
 ## Next actions
 
-1. 公式SDKで `Client` のタイムアウト設定を確認し、応答を待たせる最小Toolをin-memoryで呼ぶ。期限切れ時にClient APIで観測した結果を `tests/failure_cases/` のTestにする。
-2. 呼び出しをキャンセルしたときにClient側とHandler側で何が起こるかを確認し、Testにする。
-3. stdioとStreamable HTTPのLifecycle Testを追加する。
+1. stdioとStreamable HTTPのLifecycle Testを追加する。
+2. ClientからHandlerとResponseまでの主要なSDK Code pathを記録する。
+3. Phase 1のExplain / Trace / Reproduce / Applyを確認する。明示的なClientタスクのキャンセルはPhase 2で扱う。
 
 ## Blockers
 
